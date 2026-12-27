@@ -21,7 +21,7 @@ spec:
           command: ["/bin/sh", "-c"]
           args:
             - |
-              echo '<h1>Hello from Flux + Colima k3s</h1>' > /usr/share/nginx/html/index.html
+              echo '<h1>Hello from Aidan + Flux + Colima k3s</h1>' > /usr/share/nginx/html/index.html
               exec nginx -g 'daemon off;'
 ---
 apiVersion: v1
