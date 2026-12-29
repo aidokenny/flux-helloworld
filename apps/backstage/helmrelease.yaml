@@ -32,6 +32,7 @@ spec:
         - backstage-github
       appConfig:
         app:
+          title: Personal IDP
           baseUrl: http://localhost:7007
         backend:
           baseUrl: http://localhost:7007
