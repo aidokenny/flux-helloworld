@@ -26,16 +26,16 @@ spec:
         kind: HelmRepository
         name: backstage
         namespace: flux-system
-values:
-  backstage:
-    extraEnvVarsSecrets:
-      - backstage-github
-    appConfig:
-      app:
-        baseUrl: http://localhost:7007
-      backend:
-        baseUrl: http://localhost:7007
-      integrations:
-        github:
-          - host: github.com
-            token: ${GITHUB_TOKEN}
+  values:
+    backstage:
+      extraEnvVarsSecrets:
+        - backstage-github
+      appConfig:
+        app:
+          baseUrl: http://localhost:7007
+        backend:
+          baseUrl: http://localhost:7007
+        integrations:
+          github:
+            - host: github.com
+              token: ${GITHUB_TOKEN}
