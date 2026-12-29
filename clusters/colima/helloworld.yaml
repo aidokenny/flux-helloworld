@@ -1,37 +1,12 @@
-apiVersion: apps/v1
-kind: Deployment
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
 metadata:
   name: helloworld
-  namespace: default
+  namespace: flux-system
 spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: helloworld
-  template:
-    metadata:
-      labels:
-        app: helloworld
-    spec:
-      containers:
-        - name: web
-          image: nginx:alpine
-          ports:
-            - containerPort: 80
-          command: ["/bin/sh", "-c"]
-          args:
-            - |
-              echo '<h1>Hello from Aido + Flux + Colima k3s</h1>' > /usr/share/nginx/html/index.html
-              exec nginx -g 'daemon off;'
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: helloworld
-  namespace: default
-spec:
-  selector:
-    app: helloworld
-  ports:
-    - port: 8080
-      targetPort: 80
+  interval: 1m
+  path: ./apps/helloworld
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
