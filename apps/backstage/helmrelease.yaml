@@ -1,0 +1,35 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: backstage
+  namespace: flux-system
+spec:
+  interval: 1h
+  url: https://backstage.github.io/charts
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: backstage
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: backstage
+  namespace: backstage
+spec:
+  interval: 30m
+  chart:
+    spec:
+      chart: backstage
+      sourceRef:
+        kind: HelmRepository
+        name: backstage
+        namespace: flux-system
+  values:
+    backstage:
+      appConfig:
+        app:
+          baseUrl: http://localhost:7007
+        backend:
+          baseUrl: http://localhost:7007
