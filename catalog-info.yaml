@@ -1,0 +1,11 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: flux-helloworld
+  description: Sample nginx workload reconciled by Flux on Colima k3s
+  annotations:
+    github.com/project-slug: <your-github-username>/flux-helloworld
+spec:
+  type: service
+  lifecycle: experimental
+  owner: personal
